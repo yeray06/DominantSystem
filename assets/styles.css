@@ -3,7 +3,9 @@
    Premium agency aesthetic · light gray + orange accent
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* La fuente Inter se carga desde el <head> de cada página con preconnect
+   (<link rel="stylesheet">), no con @import, para no bloquear el render
+   encadenando peticiones CSS. */
 
 :root {
   /* ----- New blue-led color system ----- */
@@ -39,9 +41,22 @@ body {
   color: var(--ink);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  font-feature-settings: 'cv11', 'ss01';  /* Inter: dígitos y 'a' más legibles */
   overflow-x: hidden;
 }
+
+/* Selección de texto con el color de marca */
+::selection { background: rgba(37, 99, 235, 0.18); color: var(--ink); }
+
+/* Anclas: dejan hueco bajo la barra fija al saltar con #id (y sin JS) */
+:target { scroll-margin-top: calc(var(--nav-h) + 20px); }
+[id] { scroll-margin-top: calc(var(--nav-h) + 20px); }
+
+/* Números tabulares donde conviene alinear cifras (reloj, precios, contadores) */
+.nav-clock, .mobile-time, .metric-num, .panel-stat-num, .tier-price .amount,
+.post-date { font-variant-numeric: tabular-nums; }
 
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }

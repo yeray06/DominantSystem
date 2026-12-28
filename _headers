@@ -1,8 +1,41 @@
+# ============================================================
+# Dominant System — Cabeceras de seguridad y caché
+# (Cloudflare Pages / Netlify)
+# ============================================================
+
 /*
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), browsing-topics=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
   X-XSS-Protection: 0
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://app.cal.com https://cal.com https://embed.cal.com https://*.cal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://app.cal.com https://*.cal.com; font-src 'self' data: https://fonts.gstatic.com https://*.cal.com; img-src 'self' data: https:; frame-src 'self' https://app.cal.com https://cal.com https://embed.cal.com https://*.cal.com; connect-src 'self' https://app.cal.com https://cal.com https://*.cal.com; form-action 'self'; frame-ancestors 'none'
+  # CSP: script-src SIN 'unsafe-inline' — todo el JS vive en archivos .js
+  # (assets/*.js). Los bloques <script type="application/ld+json"> son datos,
+  # no se ejecutan, así que la CSP de script no los afecta.
+  # style-src mantiene 'unsafe-inline' por los estilos en línea de Cal.com y de
+  # Google Fonts (no evitables en estático); se acota a esos orígenes.
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://app.cal.com https://cal.com https://embed.cal.com https://*.cal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://app.cal.com https://*.cal.com; font-src 'self' https://fonts.gstatic.com https://*.cal.com; img-src 'self' data: https://app.cal.com https://cal.com https://*.cal.com; frame-src 'self' https://app.cal.com https://cal.com https://embed.cal.com https://*.cal.com; connect-src 'self' https://app.cal.com https://cal.com https://*.cal.com; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+# ----- Caché de assets con huella/inmutables -----
+# Imágenes, fuentes e iconos: cambian poco; caché larga.
+/assets/*.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.png
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.svg
+  Cache-Control: public, max-age=31536000, immutable
+
+# CSS/JS sin huella en el nombre: revalidar para no servir versiones viejas
+# tras un despliegue, pero permitir caché del navegador mientras no cambien.
+/assets/*.css
+  Cache-Control: public, max-age=86400, must-revalidate
+/assets/*.js
+  Cache-Control: public, max-age=86400, must-revalidate
+
+# HTML: siempre revalidar para que los cambios se vean al instante.
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate

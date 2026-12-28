@@ -1,0 +1,12 @@
+# Dominant System — reglas de redirección (Netlify / Cloudflare Pages)
+# Objetivo SEO: una sola versión canónica del sitio. Todo apunta a
+# https://dominant.es (apex, sin www). HTTPS lo fuerza la plataforma + HSTS.
+#
+# Nota: en Netlify, el dominio principal se configura en el panel; esta regla
+# refuerza la redirección de www -> apex. En Cloudflare Pages, además,
+# conviene crear una "Redirect Rule" de www.dominant.es a dominant.es,
+# porque Pages aplica _redirects solo dentro del proyecto ya servido.
+
+# www -> apex (301 permanente), conservando la ruta solicitada.
+https://www.dominant.es/*    https://dominant.es/:splat    301!
+http://www.dominant.es/*     https://dominant.es/:splat    301!

@@ -7,6 +7,12 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://dominant.es/zonas.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://dominant.es/precios.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -25,6 +31,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://dominant.es/blog/aparecer-en-google-maps-negocio-local.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dominant.es/blog/que-debe-tener-web-restaurante-local.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://dominant.es/blog/cuanto-cuesta-una-web.html</loc>
     <lastmod>2026-06-13</lastmod>
     <changefreq>monthly</changefreq>
@@ -38,7 +56,7 @@
   </url>
   <url>
     <loc>https://dominant.es/blog/diseno-web-sierra-de-madrid.html</loc>
-    <lastmod>2026-06-08</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

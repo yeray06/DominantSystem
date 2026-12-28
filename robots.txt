@@ -1,4 +1,11 @@
+# Dominant System — robots.txt
+# Diseño web para negocios de la Sierra de Madrid — https://dominant.es
+
 User-agent: *
 Allow: /
+
+# Las páginas legales llevan <meta name="robots" content="noindex, follow">
+# en el propio HTML, así que no se bloquean por robots.txt (si se bloquearan,
+# Google no podría leer el noindex). Se dejan rastreables a propósito.
 
 Sitemap: https://dominant.es/sitemap.xml

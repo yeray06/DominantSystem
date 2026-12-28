@@ -3,7 +3,9 @@
    Premium agency aesthetic · light gray + orange accent
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* La fuente Inter se carga desde el <head> de cada página con preconnect
+   (<link rel="stylesheet">), no con @import, para no bloquear el render
+   encadenando peticiones CSS. */
 
 :root {
   /* ----- New blue-led color system ----- */
